@@ -168,3 +168,133 @@ st.write(
     "Last Updated:",
     datetime.now().strftime("%d-%m-%Y %H:%M:%S")
 )
+# Weekly Water Usage Report
+
+st.subheader("Weekly Water Usage Report")
+
+if "history" in st.session_state and len(st.session_state.history) > 0:
+    weekly_data = pd.DataFrame(st.session_state.history)
+
+    st.write("Your water usage records:")
+    st.dataframe(weekly_data, use_container_width=True)
+
+    if "Water Used" in weekly_data.columns:
+        weekly_total = weekly_data["Water Used"].sum()
+        st.metric("Total Weekly Water Usage", f"{weekly_total} Litres")
+else:
+    st.info("No weekly water usage records available yet.")
+
+st.subheader("Water Conservation Goal")
+
+goal = st.number_input(
+    "Set your weekly water saving goal (Litres)",
+    min_value=1,
+    value=100
+)
+
+st.write(f"Your weekly saving target is {goal} Litres.")
+
+st.subheader("Water Saving Progress")
+
+if "history" in st.session_state and len(st.session_state.history) > 0:
+    if weekly_total <= goal:
+        st.success("Great! You are within your water saving goal.")
+    else:
+        st.warning("Try to reduce your water usage next week.")
+        # Monthly Water Usage Analysis
+
+st.subheader("Monthly Water Usage Analysis")
+
+st.write("Analyze your water consumption and improve water-saving habits.")
+
+monthly_goal = st.number_input(
+    "Set Monthly Water Usage Limit (Litres)",
+    min_value=1,
+    value=3000,
+    key="monthly_goal"
+)
+
+st.metric("Monthly Water Limit", f"{monthly_goal} Litres")
+
+if "history" in st.session_state and len(st.session_state.history) > 0:
+    monthly_data = pd.DataFrame(st.session_state.history)
+
+    st.write("Monthly Usage Records")
+    st.dataframe(monthly_data, use_container_width=True)
+
+    st.success("Monthly water usage records are available.")
+
+    st.write("Monthly Water Conservation Tips")
+
+    tips = [
+        "Turn off taps when not in use.",
+        "Repair leaking taps.",
+        "Reuse water for gardening.",
+        "Avoid unnecessary water usage.",
+        "Monitor water consumption regularly."
+    ]
+
+    for tip in tips:
+        st.write("•", tip)
+else:
+    st.info("No monthly records available yet.")
+
+st.subheader("Monthly Saving Reminder")
+st.write("Check your water usage regularly to save water.")
+# Daily Water Saving Recommendations
+
+st.subheader("Daily Water Saving Recommendations")
+
+water_saving_tips = {
+    "Morning": [
+        "Turn off taps while brushing.",
+        "Use a bucket instead of a running shower.",
+        "Check taps for leakage."
+    ],
+    "Afternoon": [
+        "Reuse leftover water for plants.",
+        "Avoid unnecessary washing.",
+        "Use water carefully while cleaning."
+    ],
+    "Evening": [
+        "Check the water storage tank.",
+        "Close taps properly.",
+        "Review your daily water usage."
+    ]
+}
+
+selected_time = st.selectbox(
+    "Select Time of Day",
+    ["Morning", "Afternoon", "Evening"]
+)
+
+st.write("Recommended Water Saving Tips:")
+
+for recommendation in water_saving_tips[selected_time]:
+    st.info(recommendation)
+
+st.subheader("Water Conservation Reminder")
+
+reminder = st.checkbox("I will save water today.")
+
+if reminder:
+    st.success("Great! Every drop counts.")
+
+st.subheader("Water Saving Awareness")
+
+st.write(
+    "Saving water protects the environment "
+    "and helps future generations."
+)
+
+st.write("Monitor water usage every day.")
+
+st.write("Reduce unnecessary water consumption.")
+
+st.write("Report water leakage when noticed.")
+
+st.write("Use water responsibly at home and college.")
+
+st.write("Together, we can protect our water resources.")
+st.write("Every drop of water is valuable.")
+st.write("Save water today for a better tomorrow.")
